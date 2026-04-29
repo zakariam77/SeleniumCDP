@@ -21,9 +21,13 @@ public class FailNetwokRequests {
         DevTools devTools = driver.getDevTools();
         devTools.createSession();
 
-        RequestPattern requestPatternList = new RequestPattern(Optional.of("*GetBook*"), Optional.empty(), Optional.empty());
+        // Constructing the request Pattern needed in Fetch.enable constructor
 
-        devTools.send(Fetch.enable(Optional.of(Arrays.asList(requestPatternList)), Optional.empty()));
+        Optional<List<RequestPattern>> requestPatterns = Optional.of(Arrays.asList(new RequestPattern(Optional.of("*GetBook*"), Optional.empty(), Optional.empty())));
+
+        //
+
+        devTools.send(Fetch.enable(requestPatterns, Optional.empty()));
 
         devTools.addListener(Fetch.requestPaused(), request -> {
             devTools.send(Fetch.failRequest(request.getRequestId(), ErrorReason.BLOCKEDBYCLIENT));

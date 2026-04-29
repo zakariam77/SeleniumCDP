@@ -1,0 +1,36 @@
+pipeline{
+        agent any
+
+        tools{
+           maven 'maven name in jenkins'
+           jdk 'JDK25'
+        }
+        stages{
+
+        stage('build') {
+        steps {
+        sh 'mvn clean compile'
+}
+}
+        stage('test start') {
+        steps {
+            sh 'mvn test -PRegression -Dbrowser=chrome'
+
+}
+}
+
+        post {
+        always {
+            junit '**/target/test-*.xml'
+            allure results: [[path: 'target/allure-results']]
+}
+}
+}
+        success {
+    echo 'test success'
+}
+failure {
+    echo 'test failed'
+}
+
+}

@@ -4,8 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.devtools.DevTools;
 import org.openqa.selenium.devtools.v147.fetch.Fetch;
-import org.openqa.selenium.devtools.v147.network.model.Request;
-import org.openqa.selenium.devtools.v147.network.model.RequestId;
 
 import java.util.Optional;
 
